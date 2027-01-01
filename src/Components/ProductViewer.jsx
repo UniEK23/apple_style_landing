@@ -3,10 +3,16 @@ import useMacbookStore from "../store";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import MacbookModel14 from "./models/Macbook-14";
-import StudioLights from "./StudioLights";
+
+import StudioLights from "./three/StudioLights";
+import ModelSwitcher from "./three/ModelSwitcher";
+import { useMediaQuery } from "react-responsive";
 
 const ProductViewer = () => {
     const { color, scale, setColor, setScale } = useMacbookStore();
+
+    const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
+
   return (
     <section id="product-viewer">
         <h2>Take a closer look.</h2>
@@ -45,12 +51,14 @@ const ProductViewer = () => {
             </div>
         </div>
 
+        {/* three components are rendered within a Canvas, they have to be a mesh or group */}
+
         <Canvas id="canvas" camera={{position: [0, 2, 5], fov: 50, near: 0.1, far: 100}}>
             <StudioLights />
 
             <MacbookModel14 scale={0.06} position={[0, 0, 0]} />
 
-            <OrbitControls enableZoom={false} />
+            <ModelSwitcher scale={isMobile ? scale - 0.03 : scale} isMobile={isMobile} />
         </Canvas>
     </section>
   )
